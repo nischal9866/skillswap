@@ -228,24 +228,42 @@ Run individually:
 
 ## 14. Screenshots
 
+### Landing, Login & Registration
+![SkillSwap Landing Page](image-1.png)
+![SkillSwap Login Page](image-2.png)
+![SkillSwap Registration Page](image-3.png)
 
-![image](image.png)
-![image](image-1.png)
-![image](image-2.png)
-![image](image-3.png)
-![image](image-4.png)
-![image](image-5.png)
-![image](image-6.png)
-![image](image-7.png)
+### Authenticated Dashboard & Core Workflows
+![User Dashboard](image.png)
+![Discover Learning Partners](image-4.png)
+![My Skills Management](image-5.png)
+![Exchange Requests](image-6.png)
+![Learning Sessions](image-7.png)
 ---
 
 ## 15. AI Development Experience (Code0 VS Code Extension)
 
-*Document 3–5 specific tasks where you used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) during development (what you asked Code0 to assist with, what you independently verified, and the final outcome).*
+I used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) selectively as an engineering review and refactoring assistant—focusing on targeted edge-case checks, security audits, and test validation rather than relying on AI to generate the entire project blindly. Every suggestion was independently verified against the codebase, API responses, and automated tests.
 
-1. **Task 1 — [e.g., Matching Engine / Schema Design]:** *How Code0 helped, what you verified, and outcome.*
-2. **Task 2 — [e.g., REST API Validation & Error Handling]:** *How Code0 helped, what you verified, and outcome.*
-3. **Task 3 — [e.g., Frontend Component / Layout Refactoring]:** *How Code0 helped, what you verified, and outcome.*
+1. **Task 1 — Matching Engine Edge-Case Review ([server/src/services/matchingService.js](server/src/services/matchingService.js)):**
+   - **How Code0 helped:** Reviewed `evaluatePartnerCompatibility`, `toUtcWeeklyHours`, and `circularHourDiff` for timezone wrap-around edge cases (such as Sunday-to-Monday midnight boundaries across 168 weekly hours) and verified how empty availability arrays fall back to a neutral 5-point baseline.
+   - **Independent verification:** Executed `npm run test:server` to confirm all unit tests in `server/tests/matching.unit.test.js` pass, and manually traced a live partner pair (`91%` match: `36 + 20 + 10 + 10 + 10 + 5`) against the deterministic scoring weights.
+   - **Outcome:** Confirmed accurate, explainable reciprocal matching without non-deterministic heuristics or external AI APIs.
+
+2. **Task 2 — Authentication & Data-Exposure Audit ([server/src/controllers/authController.js](server/src/controllers/authController.js) & [server/src/middleware/auth.js](server/src/middleware/auth.js)):**
+   - **How Code0 helped:** Audited how `httpOnly` JWT cookies (`skillswap_token`), `csrfOriginCheck`, and the `protect` middleware interact, and checked Mongoose `toJSON` transforms and `select('-email')` projections to ensure `passwordHash` and private emails are never leaked on public/matching endpoints.
+   - **Independent verification:** Tested `POST /api/v1/auth/login` and `GET /api/v1/auth/me` directly in Postman, inspecting the `Set-Cookie` header, confirming automatic cookie authentication, and verifying that `passwordHash` is absent from all JSON payloads.
+   - **Outcome:** Verified secure session persistence across reloads and strict ownership isolation across protected endpoints.
+
+3. **Task 3 — Responsive Layout & Accessibility Refactoring ([client/src/components/layout/AppLayout.jsx](client/src/components/layout/AppLayout.jsx) & [client/src/pages/dashboard/DiscoverPartnersPage.jsx](client/src/pages/dashboard/DiscoverPartnersPage.jsx)):**
+   - **How Code0 helped:** Reviewed the authenticated shell layout, fixed a duplicate nested sidebar route issue, made the desktop sidebar sticky (`lg:sticky lg:top-0 lg:h-screen`), moved the Logout action to the top header bar, and checked `aria-label` attributes on filter controls and modal dialogs.
+   - **Independent verification:** Ran `npm run build` (`vite build`), tested desktop and mobile drawer breakpoints in browser DevTools, and ran `npm run test:client`.
+   - **Outcome:** Delivered a clean, responsive UI without visual clutter or broken navigation.
+
+4. **Task 4 — Integration Test Coverage Review ([server/tests/api.integration.test.js](server/tests/api.integration.test.js)):**
+   - **How Code0 helped:** Reviewed end-to-end Supertest coverage across registration, duplicate prevention, skill alias canonicalization, exchange request state transitions, session completion gating, and post-session reviews against `mongodb-memory-server`.
+   - **Independent verification:** Executed the full monorepo test suite via `npm test` (all 6 backend tests and 8 frontend tests passing) and confirmed data persistence in MongoDB Compass across 62 users, 46 canonical skills, 75 requests, 69 sessions, and 68 reviews.
+   - **Outcome:** Verified end-to-end reliability across frontend, REST API, and MongoDB before submission.
 
 ---
 
