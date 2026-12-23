@@ -243,7 +243,7 @@ Run individually:
 
 ## 15. AI Development Experience (Code0 VS Code Extension)
 
-I used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) selectively as an engineering review and refactoring assistant—focusing on targeted edge-case checks, security audits, and test validation rather than relying on AI to generate the entire project blindly. Every suggestion was independently verified against the codebase, API responses, and automated tests.
+I used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) selectively as an engineering review and refactoring assistant which focuses on targeted edge-case checks, security audits, and test validation rather than relying on AI to generate the entire project blindly. Every suggestion was independently verified against the codebase, API responses, and automated tests.
 
 1. **Task 1 — Matching Engine Edge-Case Review ([server/src/services/matchingService.js](server/src/services/matchingService.js)):**
    - **How Code0 helped:** Reviewed `evaluatePartnerCompatibility`, `toUtcWeeklyHours`, and `circularHourDiff` for timezone wrap-around edge cases (such as Sunday-to-Monday midnight boundaries across 168 weekly hours) and verified how empty availability arrays fall back to a neutral 5-point baseline.
