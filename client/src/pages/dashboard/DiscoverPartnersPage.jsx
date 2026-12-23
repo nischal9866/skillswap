@@ -4,6 +4,7 @@ import { Compass, Search } from 'lucide-react';
 import { LEARNING_MODES, SKILL_CATEGORIES } from '../../constants';
 import * as matchService from '../../services/matchService';
 import MatchCard from '../../components/matches/MatchCard';
+import PartnerDetailsModal from '../../components/matches/PartnerDetailsModal';
 import RequestModal from '../../components/requests/RequestModal';
 import Spinner from '../../components/common/Spinner';
 import Alert from '../../components/common/Alert';
@@ -25,6 +26,7 @@ export default function DiscoverPartnersPage() {
   const [error, setError] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
   const [selectedMatch, setSelectedMatch] = useState(null);
+  const [detailsMatch, setDetailsMatch] = useState(null);
 
   const fetchMatches = useCallback(async () => {
     setLoading(true);
@@ -56,7 +58,7 @@ export default function DiscoverPartnersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Discover Learning Partners</h1>
+        <h1 className="text-xl font-bold text-slate-900">Discover Learning Partners</h1>
         <p className="mt-1 text-sm text-slate-600">
           Partners shown here satisfy reciprocal matching: they teach a skill you want and want a
           skill you teach.
@@ -64,7 +66,7 @@ export default function DiscoverPartnersPage() {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-xs md:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 rounded-xl border border-slate-200 bg-white p-4 md:grid-cols-5">
         <div className="relative md:col-span-2">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
           <input
@@ -75,7 +77,7 @@ export default function DiscoverPartnersPage() {
               setSearch(e.target.value);
             }}
             placeholder="Search by partner name or skill..."
-            className="w-full rounded-lg border border-slate-300 py-2 pl-9 pr-3 text-sm"
+            className="h-9 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm"
           />
         </div>
         <select
@@ -85,7 +87,7 @@ export default function DiscoverPartnersPage() {
             setCategory(e.target.value);
           }}
           aria-label="Filter by category"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
         >
           <option value="">All Categories</option>
           {SKILL_CATEGORIES.map((cat) => (
@@ -101,7 +103,7 @@ export default function DiscoverPartnersPage() {
             setMode(e.target.value);
           }}
           aria-label="Filter by mode"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
         >
           <option value="">All Modes</option>
           {LEARNING_MODES.map((m) => (
@@ -119,7 +121,7 @@ export default function DiscoverPartnersPage() {
               setLanguage(e.target.value);
             }}
             placeholder="Language"
-            className="w-1/2 rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="h-9 w-1/2 rounded-lg border border-slate-300 px-3 text-sm"
           />
           <select
             value={minScore}
@@ -128,7 +130,7 @@ export default function DiscoverPartnersPage() {
               setMinScore(Number(e.target.value));
             }}
             aria-label="Minimum compatibility score"
-            className="w-1/2 rounded-lg border border-slate-300 px-2 py-2 text-sm"
+            className="h-9 w-1/2 rounded-lg border border-slate-300 px-2 text-sm"
           >
             <option value={0}>Any Score</option>
             <option value={60}>60%+</option>
@@ -151,7 +153,7 @@ export default function DiscoverPartnersPage() {
           action={
             <Link
               to="/skills"
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex h-9 items-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800"
             >
               Go to My Skills
             </Link>
@@ -190,6 +192,7 @@ export default function DiscoverPartnersPage() {
               <MatchCard
                 key={match.partner._id}
                 match={match}
+                onViewDetails={(m) => setDetailsMatch(m)}
                 onRequestExchange={(m) => setSelectedMatch(m)}
               />
             ))}
@@ -205,7 +208,7 @@ export default function DiscoverPartnersPage() {
               >
                 Previous
               </Button>
-              <span className="text-sm text-slate-600">
+              <span className="text-xs font-medium text-slate-600 tabular-nums">
                 Page {pagination.page} of {pagination.totalPages}
               </span>
               <Button
@@ -220,6 +223,13 @@ export default function DiscoverPartnersPage() {
           )}
         </>
       )}
+
+      <PartnerDetailsModal
+        isOpen={Boolean(detailsMatch)}
+        onClose={() => setDetailsMatch(null)}
+        match={detailsMatch}
+        onRequestExchange={(m) => setSelectedMatch(m)}
+      />
 
       <RequestModal
         isOpen={Boolean(selectedMatch)}

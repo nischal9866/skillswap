@@ -26,7 +26,7 @@ export default function DashboardPage() {
       setError('');
       try {
         const [matchData, reqData, sessionData] = await Promise.all([
-          matchService.getMatches({ limit: 3 }),
+          matchService.getMatches({ limit: 4 }),
           exchangeService.listExchangeRequests({ direction: 'incoming', status: 'Pending' }),
           sessionService.listSessions(),
         ]);
@@ -55,14 +55,14 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Welcome back, {user?.fullName}</h1>
+          <h1 className="text-xl font-bold text-slate-900">Welcome back, {user?.fullName}</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Track your reciprocal matches, incoming exchange requests, and upcoming learning sessions.
+            Track your reciprocal matches, incoming exchange requests, and upcoming sessions.
           </p>
         </div>
         <Link
           to="/discover"
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex h-9 items-center gap-2 rounded-lg bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800"
         >
           <Compass className="h-4 w-4" />
           Discover Partners
@@ -70,17 +70,17 @@ export default function DashboardPage() {
       </div>
 
       {needsSkills && (
-        <div className="flex flex-col justify-between gap-4 rounded-xl border border-indigo-200 bg-indigo-50 p-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-4 rounded-xl border border-blue-200 bg-blue-50 p-4 sm:flex-row sm:items-center">
           <div>
-            <p className="text-sm font-semibold text-indigo-900">Add your skills to unlock matching</p>
-            <p className="mt-0.5 text-xs text-indigo-700">
+            <p className="text-sm font-semibold text-blue-950">Add your skills to unlock matching</p>
+            <p className="mt-0.5 text-xs text-blue-800">
               List at least one skill you can teach and one skill you want to learn so SkillSwap can
               recommend reciprocal partners.
             </p>
           </div>
           <Link
             to="/skills"
-            className="shrink-0 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex h-8 shrink-0 items-center rounded-lg bg-blue-600 px-3.5 text-xs font-medium text-white hover:bg-blue-700"
           >
             Manage My Skills
           </Link>
@@ -91,43 +91,43 @@ export default function DashboardPage() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between text-slate-500">
-            <span className="text-xs font-semibold uppercase tracking-wide">Skills Listed</span>
-            <BookOpen className="h-4 w-4 text-indigo-600" />
+            <span className="text-xs font-medium">Skills Listed</span>
+            <BookOpen className="h-4 w-4 text-slate-400" />
           </div>
-          <p className="mt-3 text-2xl font-bold text-slate-900">
+          <p className="mt-2.5 text-2xl font-bold text-slate-900 tabular-nums">
             {(user?.skillsOffered?.length || 0) + (user?.skillsWanted?.length || 0)}
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            {user?.skillsOffered?.length || 0} offered • {user?.skillsWanted?.length || 0} wanted
+            {user?.skillsOffered?.length || 0} offered · {user?.skillsWanted?.length || 0} wanted
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between text-slate-500">
-            <span className="text-xs font-semibold uppercase tracking-wide">Pending Requests</span>
-            <Send className="h-4 w-4 text-amber-600" />
+            <span className="text-xs font-medium">Pending Requests</span>
+            <Send className="h-4 w-4 text-slate-400" />
           </div>
-          <p className="mt-3 text-2xl font-bold text-slate-900">{requests.length}</p>
+          <p className="mt-2.5 text-2xl font-bold text-slate-900 tabular-nums">{requests.length}</p>
           <p className="mt-1 text-xs text-slate-500">Awaiting your response</p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between text-slate-500">
-            <span className="text-xs font-semibold uppercase tracking-wide">Upcoming Sessions</span>
-            <Calendar className="h-4 w-4 text-emerald-600" />
+            <span className="text-xs font-medium">Upcoming Sessions</span>
+            <Calendar className="h-4 w-4 text-slate-400" />
           </div>
-          <p className="mt-3 text-2xl font-bold text-slate-900">{upcomingSessions.length}</p>
+          <p className="mt-2.5 text-2xl font-bold text-slate-900 tabular-nums">{upcomingSessions.length}</p>
           <p className="mt-1 text-xs text-slate-500">Proposed or confirmed</p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs">
+        <div className="rounded-xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between text-slate-500">
-            <span className="text-xs font-semibold uppercase tracking-wide">Reputation</span>
+            <span className="text-xs font-medium">Reputation</span>
             <Star className="h-4 w-4 text-amber-500" />
           </div>
-          <p className="mt-3 text-2xl font-bold text-slate-900">
+          <p className="mt-2.5 text-2xl font-bold text-slate-900 tabular-nums">
             {user?.reputation?.reviewCount > 0 ? user.reputation.averageRating.toFixed(1) : 'New'}
           </p>
           <p className="mt-1 text-xs text-slate-500">
@@ -141,40 +141,32 @@ export default function DashboardPage() {
       ) : (
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Top Recommendations */}
-          <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">Top Reciprocal Matches</h2>
-              <Link to="/discover" className="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+          <section className="rounded-xl border border-slate-200 bg-white p-5">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+              <h2 className="text-sm font-semibold text-slate-900">Top Reciprocal Matches</h2>
+              <Link to="/discover" className="text-xs font-medium text-blue-600 hover:text-blue-700">
                 View all →
               </Link>
             </div>
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 divide-y divide-slate-100">
               {matches.length === 0 ? (
-                <p className="text-sm text-slate-500">
-                  No reciprocal matches yet. Add skills or broaden your availability in Settings.
+                <p className="py-4 text-sm text-slate-500">
+                  No reciprocal matches yet. Add skills or update availability in Settings.
                 </p>
               ) : (
                 matches.map(({ partner, compatibility }) => (
-                  <div
-                    key={partner._id}
-                    className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-3.5"
-                  >
+                  <div key={partner._id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
                     <div className="flex items-center gap-3">
                       <Avatar src={partner.avatarUrl} name={partner.fullName} size="sm" />
                       <div>
-                        <Link
-                          to={`/users/${partner._id}`}
-                          className="text-sm font-semibold text-slate-900 hover:text-indigo-600"
-                        >
-                          {partner.fullName}
-                        </Link>
+                        <p className="text-sm font-medium text-slate-900">{partner.fullName}</p>
                         <p className="text-xs text-slate-500">
                           Teaches {compatibility.partnerTeachesMe.map((s) => s.skillName).join(', ')}
                         </p>
                       </div>
                     </div>
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${getScoreTone(
+                      className={`rounded-md border px-2 py-0.5 text-xs font-semibold tabular-nums ${getScoreTone(
                         compatibility.score
                       )}`}
                     >
@@ -188,31 +180,28 @@ export default function DashboardPage() {
 
           {/* Pending Requests & Upcoming Sessions */}
           <div className="space-y-6">
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-semibold text-slate-900">Incoming Requests</h2>
-                <Link to="/requests" className="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                <h2 className="text-sm font-semibold text-slate-900">Incoming Requests</h2>
+                <Link to="/requests" className="text-xs font-medium text-blue-600 hover:text-blue-700">
                   Manage →
                 </Link>
               </div>
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 divide-y divide-slate-100">
                 {requests.length === 0 ? (
-                  <p className="text-sm text-slate-500">No pending incoming requests.</p>
+                  <p className="py-3 text-sm text-slate-500">No pending incoming requests.</p>
                 ) : (
                   requests.slice(0, 3).map((req) => (
-                    <div
-                      key={req._id}
-                      className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-3"
-                    >
+                    <div key={req._id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
                       <div>
-                        <p className="text-sm font-semibold text-slate-900">{req.sender?.fullName}</p>
+                        <p className="text-sm font-medium text-slate-900">{req.sender?.fullName}</p>
                         <p className="text-xs text-slate-500">
                           Offers {req.offeredSkill?.skillName} ↔ Wants {req.wantedSkill?.skillName}
                         </p>
                       </div>
                       <Link
                         to="/requests"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:text-blue-700"
                       >
                         Review <ArrowRight className="h-3 w-3" />
                       </Link>
@@ -222,24 +211,21 @@ export default function DashboardPage() {
               </div>
             </section>
 
-            <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-semibold text-slate-900">Upcoming Sessions</h2>
-                <Link to="/sessions" className="text-xs font-semibold text-indigo-600 hover:text-indigo-700">
+            <section className="rounded-xl border border-slate-200 bg-white p-5">
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3.5">
+                <h2 className="text-sm font-semibold text-slate-900">Upcoming Sessions</h2>
+                <Link to="/sessions" className="text-xs font-medium text-blue-600 hover:text-blue-700">
                   Schedule →
                 </Link>
               </div>
-              <div className="mt-4 space-y-3">
+              <div className="mt-4 divide-y divide-slate-100">
                 {upcomingSessions.length === 0 ? (
-                  <p className="text-sm text-slate-500">No upcoming sessions scheduled yet.</p>
+                  <p className="py-3 text-sm text-slate-500">No upcoming sessions scheduled yet.</p>
                 ) : (
                   upcomingSessions.slice(0, 3).map((session) => (
-                    <div
-                      key={session._id}
-                      className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-3"
-                    >
+                    <div key={session._id} className="flex items-center justify-between py-3 first:pt-0 last:pb-0">
                       <div>
-                        <p className="text-sm font-semibold text-slate-900">{session.title}</p>
+                        <p className="text-sm font-medium text-slate-900">{session.title}</p>
                         <p className="text-xs text-slate-500">
                           {formatDateTime(session.scheduledStart, user?.timezone)}
                         </p>

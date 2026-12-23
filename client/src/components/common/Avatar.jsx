@@ -23,7 +23,7 @@ export default function Avatar({ src, name, size = 'md', className = '' }) {
   return (
     <div
       aria-hidden="true"
-      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700 ${className}`}
+      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-slate-100 font-semibold text-slate-700 ${className}`}
     >
       {getInitials(name)}
     </div>

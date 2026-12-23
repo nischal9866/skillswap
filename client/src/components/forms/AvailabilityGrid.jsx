@@ -40,8 +40,8 @@ export default function AvailabilityGrid({ value = [], onChange }) {
                       aria-label={`${day} ${slot}`}
                       className={`h-7 w-full rounded-md border text-xs font-medium transition-colors ${
                         active
-                          ? 'border-indigo-600 bg-indigo-600 text-white'
-                          : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-indigo-300 hover:bg-indigo-50'
+                          ? 'border-slate-900 bg-slate-900 text-white'
+                          : 'border-slate-200 bg-slate-50 text-slate-500 hover:border-slate-300 hover:bg-slate-100'
                       }`}
                     >
                       {active ? 'Free' : '—'}

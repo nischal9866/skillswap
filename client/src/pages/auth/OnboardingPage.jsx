@@ -81,28 +81,28 @@ export default function OnboardingPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Complete Your SkillSwap Onboarding</h1>
+        <h1 className="text-xl font-bold text-slate-900">Complete Your SkillSwap Onboarding</h1>
         <p className="mt-1 text-sm text-slate-600">
           Set up your learning preferences and add skills so our matching engine can find reciprocal partners.
         </p>
       </div>
 
       {/* Stepper */}
-      <div className="flex items-center gap-4">
+      <div className="grid grid-cols-2 gap-3">
         <div
-          className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium ${
+          className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium ${
             step === 1
-              ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+              ? 'border-slate-900 bg-white text-slate-900'
               : 'border-emerald-200 bg-emerald-50 text-emerald-700'
           }`}
         >
-          <CheckCircle2 className="h-4 w-4" />
+          <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>1. Profile &amp; Availability</span>
         </div>
         <div
-          className={`flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium ${
+          className={`flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium ${
             step === 2
-              ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+              ? 'border-slate-900 bg-white text-slate-900'
               : 'border-slate-200 bg-white text-slate-500'
           }`}
         >
@@ -113,7 +113,7 @@ export default function OnboardingPage() {
       <Alert type="error" message={error} onClose={() => setError('')} />
 
       {step === 1 ? (
-        <form onSubmit={handleSaveProfileStep} className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+        <form onSubmit={handleSaveProfileStep} className="space-y-5 rounded-xl border border-slate-200 bg-white p-6">
           <div>
             <label htmlFor="onb-bio" className="block text-sm font-medium text-slate-700">
               Short Biography
@@ -125,7 +125,7 @@ export default function OnboardingPage() {
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               placeholder="Tell partners about your background and what motivates you to swap skills."
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
 
@@ -140,7 +140,7 @@ export default function OnboardingPage() {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g., Kathmandu"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
               />
             </div>
             <div>
@@ -153,7 +153,7 @@ export default function OnboardingPage() {
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
                 placeholder="e.g., Nepal"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
               />
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function OnboardingPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div>
               <label htmlFor="onb-languages" className="block text-sm font-medium text-slate-700">
-                Languages (comma-separated)
+                Languages
               </label>
               <input
                 id="onb-languages"
@@ -169,7 +169,7 @@ export default function OnboardingPage() {
                 value={languagesText}
                 onChange={(e) => setLanguagesText(e.target.value)}
                 placeholder="English, Spanish"
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
               />
             </div>
             <div>
@@ -180,7 +180,7 @@ export default function OnboardingPage() {
                 id="onb-mode"
                 value={preferredMode}
                 onChange={(e) => setPreferredMode(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
               >
                 {LEARNING_MODES.map((m) => (
                   <option key={m} value={m}>
@@ -197,7 +197,7 @@ export default function OnboardingPage() {
                 id="onb-tz"
                 value={timezone}
                 onChange={(e) => setTimezone(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
               >
                 {COMMON_TIMEZONES.map((tz) => (
                   <option key={tz} value={tz}>
@@ -220,21 +220,21 @@ export default function OnboardingPage() {
           </div>
         </form>
       ) : (
-        <div className="space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+        <div className="space-y-6 rounded-xl border border-slate-200 bg-white p-6">
           {/* Skills Offered */}
           <div>
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">Skills You Can Teach</h2>
+                <h2 className="text-sm font-semibold text-slate-900">Skills You Can Teach</h2>
                 <p className="text-xs text-slate-500">Add at least one skill you can share with others.</p>
               </div>
               <Button size="sm" variant="secondary" onClick={() => setSkillModalMode('offered')}>
-                <Plus className="h-4 w-4" /> Add Offered Skill
+                <Plus className="h-3.5 w-3.5" /> Add Offered Skill
               </Button>
             </div>
             <div className="mt-3 space-y-2">
               {(user?.skillsOffered || []).length === 0 ? (
-                <p className="text-sm text-slate-500">No teaching skills added yet.</p>
+                <p className="text-xs text-slate-500">No teaching skills added yet.</p>
               ) : (
                 user.skillsOffered.map((s) => (
                   <div
@@ -262,16 +262,16 @@ export default function OnboardingPage() {
           <div className="border-t border-slate-200 pt-5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">Skills You Want to Learn</h2>
+                <h2 className="text-sm font-semibold text-slate-900">Skills You Want to Learn</h2>
                 <p className="text-xs text-slate-500">Add at least one skill you want to learn in exchange.</p>
               </div>
               <Button size="sm" variant="secondary" onClick={() => setSkillModalMode('wanted')}>
-                <Plus className="h-4 w-4" /> Add Wanted Skill
+                <Plus className="h-3.5 w-3.5" /> Add Wanted Skill
               </Button>
             </div>
             <div className="mt-3 space-y-2">
               {(user?.skillsWanted || []).length === 0 ? (
-                <p className="text-sm text-slate-500">No learning skills added yet.</p>
+                <p className="text-xs text-slate-500">No learning skills added yet.</p>
               ) : (
                 user.skillsWanted.map((s) => (
                   <div
@@ -280,7 +280,7 @@ export default function OnboardingPage() {
                   >
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-slate-900">{s.skillName}</span>
-                      <Badge tone="indigo">{s.currentLevel}</Badge>
+                      <Badge tone="blue">{s.currentLevel}</Badge>
                     </div>
                     <button
                       type="button"

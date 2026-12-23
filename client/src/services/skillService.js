@@ -5,11 +5,6 @@ export async function listCatalogueSkills(params = {}) {
   return data.data.skills;
 }
 
-export async function listPublicSkillHighlights(params = {}) {
-  const { data } = await api.get('/skills/highlights', { params });
-  return data.data.profiles;
-}
-
 export async function addOfferedSkill(payload) {
   const { data } = await api.post('/users/me/skills/offered', payload);
   return data.data.user;

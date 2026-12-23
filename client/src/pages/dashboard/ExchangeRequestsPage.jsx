@@ -63,14 +63,14 @@ export default function ExchangeRequestsPage() {
     <div className="space-y-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Exchange Requests</h1>
+          <h1 className="text-xl font-bold text-slate-900">Exchange Requests</h1>
           <p className="mt-1 text-sm text-slate-600">
-            Review incoming invitations, track outgoing proposals, and launch learning sessions once accepted.
+            Review incoming invitations, track outgoing proposals, and schedule sessions once accepted.
           </p>
         </div>
         <Link
           to="/discover"
-          className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="inline-flex h-9 items-center justify-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800"
         >
           Find New Partners
         </Link>
@@ -78,7 +78,7 @@ export default function ExchangeRequestsPage() {
 
       {/* Tabs + Status Filter */}
       <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 sm:flex-row sm:items-center">
-        <div className="flex gap-2">
+        <div className="flex gap-1.5">
           {[
             { id: 'incoming', label: 'Incoming' },
             { id: 'outgoing', label: 'Outgoing' },
@@ -88,10 +88,10 @@ export default function ExchangeRequestsPage() {
               key={tab.id}
               type="button"
               onClick={() => setDirection(tab.id)}
-              className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                 direction === tab.id
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
               {tab.label}
@@ -103,7 +103,7 @@ export default function ExchangeRequestsPage() {
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           aria-label="Filter requests by status"
-          className="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+          className="h-9 rounded-lg border border-slate-300 px-3 text-sm"
         >
           <option value="">All Statuses</option>
           {REQUEST_STATUSES.map((st) => (
@@ -127,14 +127,14 @@ export default function ExchangeRequestsPage() {
           action={
             <Link
               to="/discover"
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex h-9 items-center rounded-lg bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800"
             >
               Discover Partners
             </Link>
           }
         />
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {requests.map((req) => {
             const isIncoming = String(req.recipient?._id) === String(user?._id);
             const partner = isIncoming ? req.sender : req.recipient;
@@ -142,41 +142,36 @@ export default function ExchangeRequestsPage() {
             return (
               <div
                 key={req._id}
-                className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs"
+                className="rounded-xl border border-slate-200 bg-white p-5"
               >
                 <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
                   <div className="flex items-start gap-3.5">
                     <Avatar src={partner?.avatarUrl} name={partner?.fullName} size="md" />
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <Link
-                          to={`/users/${partner?._id}`}
-                          className="text-base font-semibold text-slate-900 hover:text-indigo-600"
-                        >
-                          {partner?.fullName}
-                        </Link>
+                        <p className="text-sm font-semibold text-slate-900">{partner?.fullName}</p>
                         <StatusBadge status={req.status} />
                         <span className="text-xs text-slate-400">
-                          • {isIncoming ? 'Incoming' : 'Outgoing'} • {req.proposedMode}
+                          · {isIncoming ? 'Incoming' : 'Outgoing'} · {req.proposedMode}
                         </span>
                       </div>
 
                       <p className="mt-1.5 text-sm text-slate-700">
                         {isIncoming ? (
                           <>
-                            Offers to teach <strong className="text-emerald-700">{req.offeredSkill?.skillName}</strong>{' '}
-                            in exchange for <strong className="text-indigo-700">{req.wantedSkill?.skillName}</strong>
+                            Offers <strong className="text-emerald-700">{req.offeredSkill?.skillName}</strong>{' '}
+                            in exchange for <strong className="text-blue-700">{req.wantedSkill?.skillName}</strong>
                           </>
                         ) : (
                           <>
-                            You offered <strong className="text-indigo-700">{req.offeredSkill?.skillName}</strong>{' '}
+                            You offered <strong className="text-blue-700">{req.offeredSkill?.skillName}</strong>{' '}
                             to learn <strong className="text-emerald-700">{req.wantedSkill?.skillName}</strong>
                           </>
                         )}
                       </p>
 
                       {req.message && (
-                        <p className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
+                        <p className="mt-2 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs text-slate-600">
                           &ldquo;{req.message}&rdquo;
                         </p>
                       )}
@@ -195,7 +190,7 @@ export default function ExchangeRequestsPage() {
                           loading={busyId === req._id}
                           onClick={() => handleStatusChange(req._id, 'Accepted')}
                         >
-                          <Check className="h-4 w-4" />
+                          <Check className="h-3.5 w-3.5" />
                           Accept
                         </Button>
                         <Button
@@ -204,7 +199,7 @@ export default function ExchangeRequestsPage() {
                           disabled={busyId === req._id}
                           onClick={() => handleStatusChange(req._id, 'Declined')}
                         >
-                          <X className="h-4 w-4" />
+                          <X className="h-3.5 w-3.5" />
                           Decline
                         </Button>
                       </>
@@ -223,7 +218,7 @@ export default function ExchangeRequestsPage() {
 
                     {req.status === 'Accepted' && (
                       <Button size="sm" onClick={() => setScheduleReq(req)}>
-                        <Calendar className="h-4 w-4" />
+                        <Calendar className="h-3.5 w-3.5" />
                         Schedule Session
                       </Button>
                     )}

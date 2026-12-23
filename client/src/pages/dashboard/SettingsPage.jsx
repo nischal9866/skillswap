@@ -63,7 +63,7 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Profile &amp; Account Settings</h1>
+        <h1 className="text-xl font-bold text-slate-900">Profile &amp; Account Settings</h1>
         <p className="mt-1 text-sm text-slate-600">
           Keep your profile, timezone, availability, and discovery privacy up to date.
         </p>
@@ -72,7 +72,7 @@ export default function SettingsPage() {
       <Alert type="error" message={error} onClose={() => setError('')} />
       <Alert type="success" message={success} onClose={() => setSuccess('')} />
 
-      <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
+      <form onSubmit={handleSubmit} className="space-y-5 rounded-xl border border-slate-200 bg-white p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label htmlFor="set-name" className="block text-sm font-medium text-slate-700">
@@ -84,7 +84,7 @@ export default function SettingsPage() {
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             />
           </div>
           <div>
@@ -97,7 +97,7 @@ export default function SettingsPage() {
               value={avatarUrl}
               onChange={(e) => setAvatarUrl(e.target.value)}
               placeholder="https://..."
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             />
           </div>
         </div>
@@ -112,7 +112,7 @@ export default function SettingsPage() {
             maxLength={600}
             value={bio}
             onChange={(e) => setBio(e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
@@ -126,7 +126,7 @@ export default function SettingsPage() {
               type="text"
               value={city}
               onChange={(e) => setCity(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             />
           </div>
           <div>
@@ -138,7 +138,7 @@ export default function SettingsPage() {
               type="text"
               value={country}
               onChange={(e) => setCountry(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             />
           </div>
         </div>
@@ -153,7 +153,7 @@ export default function SettingsPage() {
               type="text"
               value={languagesText}
               onChange={(e) => setLanguagesText(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             />
           </div>
           <div>
@@ -164,7 +164,7 @@ export default function SettingsPage() {
               id="set-mode"
               value={preferredMode}
               onChange={(e) => setPreferredMode(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             >
               {LEARNING_MODES.map((m) => (
                 <option key={m} value={m}>
@@ -181,7 +181,7 @@ export default function SettingsPage() {
               id="set-tz"
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             >
               {COMMON_TIMEZONES.map((tz) => (
                 <option key={tz} value={tz}>
@@ -202,7 +202,7 @@ export default function SettingsPage() {
             type="checkbox"
             checked={discoverable}
             onChange={(e) => setDiscoverable(e.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-600"
           />
           <div>
             <span className="block text-sm font-medium text-slate-900">

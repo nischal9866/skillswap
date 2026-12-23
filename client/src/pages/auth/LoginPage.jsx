@@ -37,17 +37,17 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="text-center">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-600 text-white">
-            <ArrowLeftRight className="h-5 w-5" />
+    <div className="flex min-h-[calc(100vh-8rem)] items-center justify-center bg-slate-50 px-4 py-12">
+      <div className="w-full max-w-md rounded-xl border border-slate-200 bg-white p-8">
+        <div className="mb-6">
+          <div className="mb-4 flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-white">
+            <ArrowLeftRight className="h-4 w-4" />
           </div>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">Welcome back</h1>
+          <h1 className="text-xl font-bold text-slate-900">Welcome back</h1>
           <p className="mt-1 text-sm text-slate-500">Sign in to manage your skill exchanges.</p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <Alert type="error" message={error} onClose={() => setError('')} />
 
           <div>
@@ -62,7 +62,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             />
           </div>
 
@@ -78,18 +78,18 @@ export default function LoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+              className="mt-1.5 h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
             />
           </div>
 
-          <Button type="submit" loading={submitting} className="w-full">
+          <Button type="submit" loading={submitting} size="lg" className="w-full">
             Sign In
           </Button>
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Don&apos;t have an account?{' '}
-          <Link to="/register" className="font-semibold text-indigo-600 hover:text-indigo-700">
+          <Link to="/register" className="font-medium text-blue-600 hover:text-blue-700">
             Get Started
           </Link>
         </p>
