@@ -71,7 +71,7 @@ skillswap/
 │   │   │   ├── common/          # Alert, Avatar, Badge, Button, EmptyState, Modal, Spinner
 │   │   │   ├── forms/           # AvailabilityGrid
 │   │   │   ├── layout/          # PublicLayout, AppLayout, ProtectedRoute
-│   │   │   ├── matches/         # MatchCard
+│   │   │   ├── matches/         # MatchCard, PartnerDetailsModal
 │   │   │   ├── requests/        # RequestModal
 │   │   │   ├── sessions/        # SessionModal, ReviewModal
 │   │   │   └── skills/          # SkillFormModal
@@ -80,7 +80,7 @@ skillswap/
 │   │   ├── pages/
 │   │   │   ├── auth/            # LoginPage, RegisterPage, OnboardingPage
 │   │   │   ├── dashboard/       # DashboardPage, DiscoverPartnersPage, MySkillsPage, ExchangeRequestsPage, SessionsPage, SettingsPage
-│   │   │   └── public/          # LandingPage, DiscoverSkillsPage, PublicProfilePage
+│   │   │   └── public/          # LandingPage
 │   │   ├── services/            # Centralized Axios instance & API wrappers
 │   │   ├── tests/               # Vitest + React Testing Library suites
 │   │   └── utils/               # Date/timezone & UI formatting helpers
@@ -186,10 +186,14 @@ CLIENT_ORIGIN=http://localhost:5173
 VITE_API_BASE_URL=http://localhost:5000/api/v1
 ```
 
-### 3. (Optional) Seed Canonical Skills Manually
+### 3. (Optional) Seed Canonical Skills & Demo Data
 The server automatically seeds canonical skills upon database connection, or you can run:
 ```bash
 npm --prefix server run seed
+```
+To populate the local database with 60+ demo users, skills, exchange requests, sessions, and reviews for testing:
+```bash
+npm run seed:demo
 ```
 
 ---
@@ -224,11 +228,22 @@ Run individually:
 
 ## 14. Screenshots
 
-*Add screenshots of the Landing Page, Discover Partners compatibility view, Exchange Requests, and Learning Sessions here after running the application locally with an active MongoDB instance.*
+*Add screenshots of the running application (Landing Page, Dashboard, Discover Partners compatibility view, Exchange Requests, and Learning Sessions) before submitting.*
+![image](image.png)
 
 ---
 
-## 15. Known Limitations
+## 15. AI Development Experience (Code0 VS Code Extension)
+
+*Document 3–5 specific tasks where you used the [Code0 VS Code Extension](https://marketplace.visualstudio.com/items?itemName=frigga.code0) during development (what you asked Code0 to assist with, what you independently verified, and the final outcome).*
+
+1. **Task 1 — [e.g., Matching Engine / Schema Design]:** *How Code0 helped, what you verified, and outcome.*
+2. **Task 2 — [e.g., REST API Validation & Error Handling]:** *How Code0 helped, what you verified, and outcome.*
+3. **Task 3 — [e.g., Frontend Component / Layout Refactoring]:** *How Code0 helped, what you verified, and outcome.*
+
+---
+
+## 16. Known Limitations
 
 - Real-time private messaging (Socket.IO) is not included in v1 so the core exchange, scheduling, and review workflows remain focused and thoroughly tested.
 - Availability windows use coarse weekly blocks (`Morning`, `Afternoon`, `Evening`) rather than minute-level recurring calendars.
@@ -236,7 +251,7 @@ Run individually:
 
 ---
 
-## 16. Future Improvements
+## 17. Future Improvements
 
 - Real-time messaging with Socket.IO for accepted exchange partners.
 - Email notifications for incoming requests and upcoming session reminders.
