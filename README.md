@@ -228,9 +228,15 @@ Run individually:
 
 ## 14. Screenshots
 
-*Add screenshots of the running application (Landing Page, Dashboard, Discover Partners compatibility view, Exchange Requests, and Learning Sessions) before submitting.*
-![image](image.png)
 
+![image](image.png)
+![image](image-1.png)
+![image](image-2.png)
+![image](image-3.png)
+![image](image-4.png)
+![image](image-5.png)
+![image](image-6.png)
+![image](image-7.png)
 ---
 
 ## 15. AI Development Experience (Code0 VS Code Extension)
